@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogesh Elite Experience</title>
+    <style>
+        /* --- CSS Section --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #000;
+        }
+
+        /* 1. वेलकम स्क्रीन स्टाइल */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .welcome-content {
+            text-align: center;
+        }
+
+        .welcome-text {
+            font-size: clamp(1.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #fff; /* डिफ़ॉल्ट व्हाइट */
+            animation: fadeIn 2s ease-out;
+        }
+
+        .highlight-red {
+            color: #ff0000; /* Yogesh के लिए शुद्ध लाल रंग */
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        }
+
+        /* 2. मुख्य कंटेंट और लाइव एनीमेशन */
+        #main-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            display: none;
+            transition: opacity 1.5s ease-in;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0033 0%, #000 100%);
+            z-index: -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* एनिमेटेड चक्र (Rinnegan/Sharingan Style) */
+        .chakra-eye {
+            position: relative;
+            width: min(80vw, 500px);
+            height: min(80vw, 500px);
+            background: radial-gradient(circle, #8a00e6 10%, #4b0082 70%, #000 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #8a00e6;
+            animation: pulse 4s infinite ease-in-out;
+            overflow: hidden;
+        }
+
+        .rings {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-radial-gradient(circle, transparent, transparent 35px, rgba(0,0,0,0.4) 37px, transparent 40px);
+            animation: rotate 25s linear infinite;
+        }
+
+        .tomoe-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 15s linear infinite reverse;
+        }
+
+        .tomoe {
+            position: absolute;
+            width: 30px; height: 30px;
+            background: #000;
+            border-radius: 50% 50% 50% 10%;
+            transform: rotate(-45deg);
+        }
+
+        /* Tomoe Positions */
+        .t1 { top: 20%; left: 50%; }
+        .t2 { top: 50%; right: 20%; }
+        .t3 { bottom: 20%; left: 50%; }
+        .t4 { top: 50%; left: 20%; }
+
+        /* 3. वीडियो गैलरी और प्लस बटन */
+        .gallery {
+            position: relative;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            z-index: 5;
+        }
+
+        .vid-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        video { width: 100%; height: auto; display: block; }
+
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #ff0000, #8a00e6);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 35px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .fab:hover { transform: scale(1.1) rotate(90deg); }
+
+        /* --- Keyframes --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="welcome-text">Welcome to <span class="highlight-red">Yogesh</span> Website</h1>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="animated-bg">
+            <div class="chakra-eye">
+                <div class="rings"></div>
+                <div class="tomoe-container">
+                    <div class="tomoe t1"></div>
+                    <div class="tomoe t2"></div>
+                    <div class="tomoe t3"></div>
+                    <div class="tomoe t4"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery" id="video-gallery">
+            </div>
+
+        <button class="fab" onclick="document.getElementById('file-input').click()">+</button>
+        <input type="file" id="file-input" accept="video/mp4" style="display:none" onchange="handleUpload(this)">
+    </div>
+
+    <script>
+        /* --- JavaScript Section --- */
+        
+        // 1. 5 सेकंड का टाइमर और ट्रांज़िशन
+        setTimeout(() => {
+            const welcome = document.getElementById('welcome-screen');
+            const main = document.getElementById('main-content');
+            
+            // स्क्रीन ऊपर भेजें
+            welcome.style.transform = 'translateY(-100%)';
+            
+            // मेन कंटेंट दिखाएँ
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                main.style.display = 'block';
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                }, 50);
+            }, 1200);
+        }, 5000);
+
+        // 2. वीडियो अपलोड हैंडलर
+        function handleUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                const gallery = document.getElementById('video-gallery');
+                
+                const card = document.createElement('div');
+                card.className = 'vid-card';
+                card.innerHTML = `
+                    <video src="${url}" controls autoplay loop></video>
+                    <div style="color: white; padding: 10px; font-size: 12px;">${file.name}</div>
+                `;
+                gallery.appendChild(card);
+            }
+        }
+    </script>
+</body>
+</html>
